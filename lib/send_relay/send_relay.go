@@ -2,26 +2,26 @@ package send_relay
 
 import (
 	"errors"
-	"sync"
 	"fmt"
 	"github.com/SENERGY-Platform/analytics-fog-connector/lib/itf"
 	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"
+	"sync"
 )
 
 const logPrefix = "[send-relay]"
 
 type SendRelayHandler struct {
-	messages   chan itf.Message
-	sendFunc   func(topic string, data []byte) error
-	dChan      chan struct{}
-	mu         sync.RWMutex
+	messages chan itf.Message
+	sendFunc func(topic string, data []byte) error
+	dChan    chan struct{}
+	mu       sync.RWMutex
 }
 
 func New(buffer int, sendFunc func(topic string, data []byte) error) *SendRelayHandler {
 	return &SendRelayHandler{
-		messages:   make(chan itf.Message, buffer),
-		sendFunc:   sendFunc,
-		dChan:      make(chan struct{}),
+		messages: make(chan itf.Message, buffer),
+		sendFunc: sendFunc,
+		dChan:    make(chan struct{}),
 	}
 }
 

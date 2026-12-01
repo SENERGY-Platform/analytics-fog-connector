@@ -2,12 +2,11 @@ package connector
 
 import (
 	"github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
-
 )
 
 func (connector *Connector) ForwardStartOperatorToMaster(payload []byte) error {
 	message := Message{
-		topic: operator.StartOperatorFogTopic,
+		topic:   operator.StartOperatorFogTopic,
 		payload: payload,
 	}
 	return connector.LocalMessageRelayHandler.Put(message)
@@ -15,7 +14,7 @@ func (connector *Connector) ForwardStartOperatorToMaster(payload []byte) error {
 
 func (connector *Connector) ForwardStopOperatorToMaster(payload []byte) error {
 	message := Message{
-		topic: operator.StopOperatorFogTopic,
+		topic:   operator.StopOperatorFogTopic,
 		payload: payload,
 	}
 	return connector.LocalMessageRelayHandler.Put(message)
@@ -23,7 +22,7 @@ func (connector *Connector) ForwardStopOperatorToMaster(payload []byte) error {
 
 func (connector *Connector) SyncOperatorStates(payload []byte) error {
 	message := Message{
-		topic: operator.OperatorControlSyncResponseFogTopic,
+		topic:   operator.OperatorControlSyncResponseFogTopic,
 		payload: payload,
 	}
 	return connector.LocalMessageRelayHandler.Put(message)

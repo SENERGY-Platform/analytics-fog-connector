@@ -8,21 +8,20 @@ import (
 	operator "github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
 )
 
-
 func (connector *Connector) ForwardCloudMessageToFog(payload string, topic string) error {
 	logging.Logger.Debug("Received cloud message to be forwarded to fog broker at topic: " + topic)
 	baseOperatorName, operatorID, pipelineID := GetOperatorIDsFromTopic(topic)
 	fogTopic := operator.GenerateFogOperatorTopic(baseOperatorName, operatorID, pipelineID)
-	// TODO: pipeline ID check? 
+	// TODO: pipeline ID check?
 
 	message := Message{
-		topic: fogTopic,
+		topic:   fogTopic,
 		payload: []byte(payload),
 	}
 
 	logging.Logger.Debug(fmt.Sprintf("Try to publish downstream message: %s to fog topic: %s", payload, fogTopic))
 	err := connector.LocalMessageRelayHandler.Put(message)
-	return err 
+	return err
 }
 
 func GetOperatorIDsFromTopic(topic string) (string, string, string) {

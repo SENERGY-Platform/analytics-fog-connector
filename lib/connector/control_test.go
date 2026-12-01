@@ -13,7 +13,7 @@ import (
 func TestSendError(t *testing.T) {
 	mqttClient := mqtt.MockMqttClient{
 		ReturnError: true,
-		Error: errors.New("cant connect"),
+		Error:       errors.New("cant connect"),
 	}
 	localMqttClientPubF := func(topic string, data []byte) error {
 		return mqttClient.Publish(topic, string(data), 1)

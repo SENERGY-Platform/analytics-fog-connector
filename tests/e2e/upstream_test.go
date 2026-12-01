@@ -19,19 +19,19 @@ func TestDisableForwarding(t *testing.T) {
 func TestSyncResponseForwarding(t *testing.T) {
 	// Sync the forwarding rules based on a sync response from cloud
 	// The sync is requested at startup and reconnects but here I just send the sync response manually
-	
+
 	ctx := context.Background()
 	env, err := NewEnv(ctx, t)
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 
 	appLogChan := make(chan string)
 	err = env.Start(ctx, t, appLogChan, "upstream_sync")
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 
 	localOperatorOutput := "Test"
@@ -40,12 +40,12 @@ func TestSyncResponseForwarding(t *testing.T) {
 	pipeID := "pipe"
 	localOperatorOutputTopic := "foo/bar/" + opName + "/" + opID + "/" + pipeID
 	cloudOperatorOutputTopic := "fog/analytics/upstream/messages/analytics-" + opName
-	syncResponseTopic := "fog/analytics/"+ env.UserID+ "/upstream/sync/response"
+	syncResponseTopic := "fog/analytics/" + env.UserID + "/upstream/sync/response"
 
-	mqttCtx, mqttCf := context.WithTimeout(ctx, 60 * time.Second)
+	mqttCtx, mqttCf := context.WithTimeout(ctx, 60*time.Second)
 	defer mqttCf()
 
-	result, err := mqtt.WaitForMQTTMessageReceived(mqttCtx, cloudOperatorOutputTopic, ".*" + localOperatorOutput + ".*", func(context.Context) error {
+	result, err := mqtt.WaitForMQTTMessageReceived(mqttCtx, cloudOperatorOutputTopic, ".*"+localOperatorOutput+".*", func(context.Context) error {
 		synCmd := upstream.UpstreamSyncMessage{
 			OperatorOutputTopics: []string{localOperatorOutputTopic},
 		}
@@ -54,9 +54,9 @@ func TestSyncResponseForwarding(t *testing.T) {
 			return err
 		}
 
-		received, err := testLib.WaitForStringReceived(".*Successfully subscribed to:.*", func (sendCtx context.Context) error {
+		received, err := testLib.WaitForStringReceived(".*Successfully subscribed to:.*", func(sendCtx context.Context) error {
 			return env.PublishToCloud(syncResponseTopic, []byte(syncMessage), t)
-		}, appLogChan, 30 * time.Second, false)
+		}, appLogChan, 30*time.Second, false)
 		if err != nil {
 			return err
 		}
@@ -70,7 +70,7 @@ func TestSyncResponseForwarding(t *testing.T) {
 	}, "localhost", env.cloudBrokerPort, false)
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 	if result.Error != nil {
 		t.Error(err)
@@ -80,20 +80,20 @@ func TestSyncResponseForwarding(t *testing.T) {
 }
 
 func TestEnableForwarding(t *testing.T) {
-	// Enabling of upstream forwarding and forwarding of local operator 
+	// Enabling of upstream forwarding and forwarding of local operator
 
 	ctx := context.Background()
 	env, err := NewEnv(ctx, t)
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 
 	appLogChan := make(chan string)
 	err = env.Start(ctx, t, appLogChan, "upstream")
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 
 	localOperatorOutput := "Test"
@@ -103,9 +103,9 @@ func TestEnableForwarding(t *testing.T) {
 	localOperatortopic := "foo/bar/" + opName + "/" + opID + "/" + pipeID
 	cloudTopic := "fog/analytics/upstream/messages/analytics-" + opName
 
-	ctx, cf := context.WithTimeout(ctx, 60 * time.Second)
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	result, err := mqtt.WaitForMQTTMessageReceived(ctx, cloudTopic, ".*" + localOperatorOutput + ".*", func(context.Context) error {
+	result, err := mqtt.WaitForMQTTMessageReceived(ctx, cloudTopic, ".*"+localOperatorOutput+".*", func(context.Context) error {
 		err := EnableForwarding(t, env, localOperatortopic, appLogChan)
 		if err != nil {
 			return err
@@ -114,20 +114,20 @@ func TestEnableForwarding(t *testing.T) {
 	}, "localhost", env.cloudBrokerPort, false)
 	if err != nil {
 		t.Error(err)
-		return 
+		return
 	}
 	if result.Error != nil {
 		t.Error(err)
 		return
 	}
 	assert.Equal(t, result.Received, true)
-	
+
 }
 
 func EnableForwarding(t *testing.T, env *Env, localOperatortopic string, appLogChan chan string) error {
 	// Util function to wait for connector to successfully subscribe to operator topic
-	received, err := testLib.WaitForStringReceived(".*Successfully subscribed to:.*", func (sendCtx context.Context) error {
-		operatorTopic :=  "fog/analytics/" + env.UserID + "/upstream/enable"
+	received, err := testLib.WaitForStringReceived(".*Successfully subscribed to:.*", func(sendCtx context.Context) error {
+		operatorTopic := "fog/analytics/" + env.UserID + "/upstream/enable"
 		cmd := upstream.UpstreamControlMessage{
 			OperatorOutputTopic: localOperatortopic,
 		}
@@ -136,7 +136,7 @@ func EnableForwarding(t *testing.T, env *Env, localOperatortopic string, appLogC
 			return err
 		}
 		return env.PublishToCloud(operatorTopic, msg, t)
-	}, appLogChan, 30 * time.Second, false)
+	}, appLogChan, 30*time.Second, false)
 	if err != nil {
 		return err
 	}

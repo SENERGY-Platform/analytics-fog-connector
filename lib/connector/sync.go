@@ -18,11 +18,11 @@ func (connector *Connector) RequestSyncs(doneCtx context.Context, syncIntervalIn
 		case <-ticker.C:
 			err := connector.RequestOperatorSync()
 			if err != nil {
-				logging.Logger.Error(fmt.Sprintf("Cant request operator sync %s", err.Error())) 
+				logging.Logger.Error(fmt.Sprintf("Cant request operator sync %s", err.Error()))
 			}
 			err = connector.RequestUpstreamSync()
 			if err != nil {
-				logging.Logger.Error(fmt.Sprintf("Cant request upstream sync %s", err.Error())) 
+				logging.Logger.Error(fmt.Sprintf("Cant request upstream sync %s", err.Error()))
 			}
 		}
 	}

@@ -8,25 +8,25 @@ import (
 )
 
 type Connector struct {
-	FogMQTTClient mqtt.MQTTClient
-	PlatformMQTTClient mqtt.MQTTClient
+	FogMQTTClient            mqtt.MQTTClient
+	PlatformMQTTClient       mqtt.MQTTClient
 	PublishResultsToPlatform bool
-	UserID string
+	UserID                   string
 	LocalMessageRelayHandler itf.MessageRelayHandler
 	CloudMessageRelayHandler itf.MessageRelayHandler
-	SubscriptedLocalTopics map[string]struct{}
-	mu                      sync.RWMutex
+	SubscriptedLocalTopics   map[string]struct{}
+	mu                       sync.RWMutex
 }
 
 func NewConnector(fogMqttClient mqtt.MQTTClient, platformMqttClient mqtt.MQTTClient, publishResultsToPlatform bool, userID string, LocalMessageRelayHandler itf.MessageRelayHandler, CloudMessageRelayHandler itf.MessageRelayHandler) *Connector {
 	return &Connector{
-		FogMQTTClient: fogMqttClient,
-		PlatformMQTTClient: platformMqttClient,
+		FogMQTTClient:            fogMqttClient,
+		PlatformMQTTClient:       platformMqttClient,
 		PublishResultsToPlatform: publishResultsToPlatform,
-		UserID: userID,
+		UserID:                   userID,
 		LocalMessageRelayHandler: LocalMessageRelayHandler,
 		CloudMessageRelayHandler: CloudMessageRelayHandler,
-		SubscriptedLocalTopics: map[string]struct{}{},
+		SubscriptedLocalTopics:   map[string]struct{}{},
 	}
 }
 

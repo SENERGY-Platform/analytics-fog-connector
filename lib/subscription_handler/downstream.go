@@ -1,4 +1,4 @@
-package subscriptionhandler 
+package subscriptionhandler
 
 import (
 	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"

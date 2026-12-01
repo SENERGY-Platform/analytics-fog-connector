@@ -1,9 +1,9 @@
 package subscriptionhandler
 
 import (
-	"github.com/SENERGY-Platform/analytics-fog-lib/lib/upstream"
-	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"
 	"encoding/json"
+	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"
+	"github.com/SENERGY-Platform/analytics-fog-lib/lib/upstream"
 )
 
 func (handler *SubscriptionHandler) processUpstreamDisable(message []byte) {

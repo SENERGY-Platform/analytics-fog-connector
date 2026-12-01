@@ -30,25 +30,25 @@ import (
 )
 
 type SubscriptionHandler struct {
-	Connector *connector.Connector
-	UserID    string
+	Connector                *connector.Connector
+	UserID                   string
 	PublishResultsToPlatform bool
 }
 
 func NewSubscriptionHandler(connector *connector.Connector, userID string, publishResultsToPlatform bool) *SubscriptionHandler {
 	return &SubscriptionHandler{
-		Connector: connector,
-		UserID:    userID,
+		Connector:                connector,
+		UserID:                   userID,
 		PublishResultsToPlatform: publishResultsToPlatform,
 	}
 }
 
 func (handler *SubscriptionHandler) ProcessMessage(message MQTT.Message) {
 	payload := message.Payload()
-	topic := message.Topic() 
+	topic := message.Topic()
 
 	switch topic {
-	// Operator Control 
+	// Operator Control
 	case operator.GetStartOperatorCloudTopic(handler.UserID):
 		handler.processStartOperatorCommand(payload)
 		return
@@ -62,10 +62,10 @@ func (handler *SubscriptionHandler) ProcessMessage(message MQTT.Message) {
 	// Upstream Forward Control
 	case upstreamLib.GetUpstreamDisableCloudTopic(handler.UserID):
 		handler.processUpstreamDisable(payload)
-		return 
+		return
 	case upstreamLib.GetUpstreamEnableCloudTopic(handler.UserID):
 		handler.processUpstreamEnable(payload)
-		return 
+		return
 	case upstreamLib.GetUpstreamControlSyncResponseTopic(handler.UserID):
 		handler.processUpstreamSync(payload)
 		return

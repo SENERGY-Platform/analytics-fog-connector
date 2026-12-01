@@ -17,7 +17,7 @@ func (connector *Connector) ForwardOperatorResult(payload []byte, fogTopic strin
 	platformTopic := upstream.CloudUpstreamTopic + "/" + cloudOperatorTopic
 	logging.Logger.Debug(fmt.Sprintf("Try to publish upstream message: %s to platform topic: %s", string(payload), platformTopic))
 	message := Message{
-		topic: platformTopic,
+		topic:   platformTopic,
 		payload: payload,
 	}
 	err := connector.CloudMessageRelayHandler.Put(message)
@@ -29,7 +29,7 @@ func (connector *Connector) ForwardOperatorResult(payload []byte, fogTopic strin
 	return nil
 }
 
-func GetOperatorNameFromTopic(topic string) (string) {
+func GetOperatorNameFromTopic(topic string) string {
 	split := strings.Split(topic, "/")
 	operatorName := split[len(split)-3]
 	return operatorName
@@ -69,23 +69,24 @@ func (connector *Connector) SyncUpstreamForward(syncMessage upstream.UpstreamSyn
 	logging.Logger.Debug("Sync upstream forwardings")
 	topicsWithMissingForwarding := []string{}
 	connector.mu.Lock()
-	currentSubscriptedTopics := map[string]struct{}{} 
-	for topic, _ := range(connector.SubscriptedLocalTopics) {
+	currentSubscriptedTopics := map[string]struct{}{}
+	for topic, _ := range connector.SubscriptedLocalTopics {
 		currentSubscriptedTopics[topic] = struct{}{}
 	}
 	connector.mu.Unlock()
-	
-	for _, expectedTopic := range(syncMessage.OperatorOutputTopics) {
-		_, ok := currentSubscriptedTopics[expectedTopic]; if !ok {
+
+	for _, expectedTopic := range syncMessage.OperatorOutputTopics {
+		_, ok := currentSubscriptedTopics[expectedTopic]
+		if !ok {
 			topicsWithMissingForwarding = append(topicsWithMissingForwarding, expectedTopic)
 		}
 	}
 	connector.EnableMissingForwarding(topicsWithMissingForwarding)
 
 	topicsWithOrphanForwardings := []string{}
-	for topicWithActiveForwarding, _ := range(currentSubscriptedTopics) {
+	for topicWithActiveForwarding, _ := range currentSubscriptedTopics {
 		topicShallBeForwarded := false
-		for _, expectedTopic := range(syncMessage.OperatorOutputTopics) {
+		for _, expectedTopic := range syncMessage.OperatorOutputTopics {
 			if expectedTopic == topicWithActiveForwarding {
 				topicShallBeForwarded = true
 				break
@@ -102,7 +103,7 @@ func (connector *Connector) SyncUpstreamForward(syncMessage upstream.UpstreamSyn
 
 func (connector *Connector) EnableMissingForwarding(operatorTopics []string) error {
 	logging.Logger.Debug("Enable missing upstream forwardings for: " + strings.Join(operatorTopics, ","))
-	for _, topic := range(operatorTopics) {
+	for _, topic := range operatorTopics {
 		logging.Logger.Debug("Try to enable forwarding for: " + topic)
 		err := connector.EnableForwarding(upstream.UpstreamControlMessage{
 			OperatorOutputTopic: topic,
@@ -116,7 +117,7 @@ func (connector *Connector) EnableMissingForwarding(operatorTopics []string) err
 
 func (connector *Connector) DisableOrphanForwarding(operatorTopics []string) error {
 	logging.Logger.Debug("Disable orphan upstream forwardings for: " + strings.Join(operatorTopics, ","))
-	for _, topic := range(operatorTopics) {
+	for _, topic := range operatorTopics {
 		logging.Logger.Debug("Try to disable forwarding for: " + topic)
 		err := connector.DisableForwarding(upstream.UpstreamControlMessage{
 			OperatorOutputTopic: topic,

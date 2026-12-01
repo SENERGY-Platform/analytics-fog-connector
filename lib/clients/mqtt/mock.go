@@ -1,8 +1,8 @@
 package mqtt
 
 type MockMqttClient struct {
-	ReturnError bool;
-	Error error;
+	ReturnError bool
+	Error       error
 }
 
 func (m MockMqttClient) Publish(topic string, message string, qos int) error {

@@ -1,16 +1,15 @@
 package dependencies
 
 import (
+	"context"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
-	"context"
 	"os"
 	"path/filepath"
 )
 
-
 type Mosquitto struct {
-	container testcontainers.Container;
+	container testcontainers.Container
 }
 
 func NewMosquitto(ctx context.Context) (*Mosquitto, error) {
@@ -20,7 +19,7 @@ func NewMosquitto(ctx context.Context) (*Mosquitto, error) {
 	}
 	r, err := os.Open(absPath)
 	if err != nil {
-		return &Mosquitto{}, err 
+		return &Mosquitto{}, err
 	}
 
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{

@@ -9,9 +9,8 @@ import (
 	"path/filepath"
 )
 
-
 type VerneMQ struct {
-	container testcontainers.Container;
+	container testcontainers.Container
 }
 
 func NewVerneMQ(ctx context.Context) (*VerneMQ, error) {
@@ -21,7 +20,7 @@ func NewVerneMQ(ctx context.Context) (*VerneMQ, error) {
 	}
 	r, err := os.Open(absPath)
 	if err != nil {
-		return &VerneMQ{}, err 
+		return &VerneMQ{}, err
 	}
 
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
@@ -33,8 +32,8 @@ func NewVerneMQ(ctx context.Context) (*VerneMQ, error) {
 			AlwaysPullImage: true,
 			Env: map[string]string{
 				"DOCKER_VERNEMQ_LOG__CONSOLE__LEVEL": "debug",
-				"DOCKER_VERNEMQ_ALLOW_ANONYMOUS": "on",
-				"DOCKER_VERNEMQ_ACCEPT_EULA": "yes",
+				"DOCKER_VERNEMQ_ALLOW_ANONYMOUS":     "on",
+				"DOCKER_VERNEMQ_ACCEPT_EULA":         "yes",
 			},
 			Files: []testcontainers.ContainerFile{
 				{
@@ -46,7 +45,6 @@ func NewVerneMQ(ctx context.Context) (*VerneMQ, error) {
 			},
 		},
 		Started: false,
-		
 	})
 	if err != nil {
 		return &VerneMQ{}, err

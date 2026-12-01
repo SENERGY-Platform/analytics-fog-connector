@@ -1,15 +1,15 @@
-package mqtt 
+package mqtt
 
 import (
+	"errors"
+	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"
 	"github.com/SENERGY-Platform/analytics-fog-lib/lib/operator"
 	"github.com/SENERGY-Platform/analytics-fog-lib/lib/upstream"
 	MQTT "github.com/eclipse/paho.mqtt.golang"
-	"errors"	
-	"github.com/SENERGY-Platform/analytics-fog-connector/lib/logging"
 )
 
 type ReconnectHandler struct {
-	UserID string 
+	UserID string
 }
 
 func NewReconnectHandler(userID string) ReconnectHandler {
@@ -26,7 +26,7 @@ func (handler ReconnectHandler) Publish(client MQTT.Client, topic string) error 
 
 	token := client.Publish(topic, byte(2), false, "{}")
 	if token.Wait() && token.Error() != nil {
-		logging.Logger.Error("Error on Publish: " +  token.Error().Error())
+		logging.Logger.Error("Error on Publish: " + token.Error().Error())
 		return token.Error()
 	}
 	logging.Logger.Debug("Publish was successful")
